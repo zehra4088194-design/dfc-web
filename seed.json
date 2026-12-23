@@ -1,0 +1,83 @@
+[
+  {
+    "id": 8,
+    "name": "Dil Wala Burger",
+    "price": 549,
+    "category": "Burgers",
+    "image": 9,
+    "description": "Heart-shaped crispy chicken burger",
+    "available": true
+  },
+  {
+    "name": "Crunch Combo",
+    "price": 699,
+    "category": "Deals",
+    "image": 1,
+    "description": "Crispy burger, fries & cola",
+    "id": 0,
+    "available": true
+  },
+  {
+    "name": "Family Bucket",
+    "price": 1499,
+    "category": "Deals",
+    "image": 2,
+    "description": "8 pieces of fried chicken",
+    "id": 1,
+    "available": true
+  },
+  {
+    "name": "MFC Zinger",
+    "price": 449,
+    "category": "Burgers",
+    "image": 3,
+    "description": "Crispy fillet, lettuce & mayo",
+    "id": 2,
+    "available": true
+  },
+  {
+    "name": "Hot Wings",
+    "price": 399,
+    "category": "Chicken",
+    "image": 4,
+    "description": "5 pieces with chilli dip",
+    "id": 3,
+    "available": true
+  },
+  {
+    "name": "Chicken Wrap",
+    "price": 349,
+    "category": "Wraps",
+    "image": 5,
+    "description": "Grilled chicken & garlic sauce",
+    "id": 4,
+    "available": true
+  },
+  {
+    "name": "Loaded Fries",
+    "price": 379,
+    "category": "Sides",
+    "image": 6,
+    "description": "Chicken, cheese & jalapeños",
+    "id": 5,
+    "available": true
+  },
+  {
+    "name": "Double Smash",
+    "price": 649,
+    "category": "Burgers",
+    "image": 7,
+    "description": "Two beef patties & cheese",
+    "id": 6,
+    "available": true
+  },
+  {
+    "name": "Tikka Pizza",
+    "price": 899,
+    "category": "Pizza",
+    "image": 8,
+    "description": "Medium • Chicken tikka",
+    "id": 7,
+    "available": true
+  }
+]

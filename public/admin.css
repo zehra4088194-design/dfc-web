@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f6f4;
+  font:
+    15px Arial,
+    sans-serif;
+  color: #251e1c;
+}
+header,
+.row,
+nav,
+article {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header {
+  background: white;
+  padding: 14px 6%;
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+}
+header img {
+  width: 52px;
+}
+small,
+p,
+label {
+  color: #796f69;
+  line-height: 1.55;
+  font-weight: 400;
+}
+#live {
+  margin-left: auto;
+  font-size: 13px;
+  color: #087451;
+}
+main {
+  width: min(1120px, 92%);
+  margin: 32px auto;
+}
+button,
+input,
+select {
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #e5e0dc;
+  border-radius: 10px;
+  background: white;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  border-color: #dc1124;
+}
+.red {
+  background: #d90922;
+  color: white;
+  border: none;
+}
+nav {
+  gap: 6px;
+}
+nav button {
+  padding: 12px 26px;
+}
+button.active {
+  background: #231f20;
+  color: white;
+}
+.row {
+  justify-content: space-between;
+}
+h1 {
+  letter-spacing: -1px;
+  font-size: 32px;
+}
+h2,
+h3,
+p {
+  margin: 6px 0;
+}
+#cards,
+#stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+article,
+aside,
+dialog,
+#login {
+  background: white;
+  border-radius: 18px;
+  border: 1px solid #ebe6e3;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+article img {
+  width: 84px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 11px;
+}
+article div {
+  flex: 1;
+  min-width: 0;
+}
+article:first-child:has(img) {
+  border-color: #ed9299;
+}
+strong {
+  color: #cd0d20;
+}
+aside {
+  margin-bottom: 4px;
+}
+aside b {
+  display: block;
+  font-size: 26px;
+  margin-top: 8px;
+}
+#stats {
+  margin-bottom: 16px;
+}
+section div.ticket {
+  border-top: 4px solid #dc1124;
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.ticket p {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+.ticket .row {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+dialog,
+#login {
+  width: min(390px, 94%);
+  padding: 26px;
+}
+dialog::backdrop {
+  background: #21070770;
+}
+#login {
+  margin: 6vh auto;
+}
+#login img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+input:not([type="checkbox"]),
+#edit select,
+#login button {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+}
+label {
+  display: block;
+  margin: 10px 0;
+}
+@media (max-width: 540px) {
+  header {
+    padding: 10px;
+    gap: 7px;
+  }
+  header img {
+    width: 38px;
+  }
+  #stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  aside {
+    padding: 10px;
+    font-size: 12px;
+  }
+  aside b {
+    font-size: 19px;
+  }
+  article {
+    padding: 12px;
+    gap: 9px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+}

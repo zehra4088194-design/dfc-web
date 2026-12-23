@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>MFC • Chichawatni</title
+  ><link rel="stylesheet" href="/admin.css" />
+  <header>
+    <img src="/0.jpg" alt="MFC" />
+    <div>MFC Kitchen<br /><small>Chichawatni</small></div>
+    <span id="live"></span><button id="logout" hidden>Sign out</button>
+  </header>
+  <main>
+    <form id="login">
+      <img src="/9.jpg" alt="" />
+      <h1>Kitchen sign in</h1>
+      <p>Manage orders and menu prices for MFC Chichawatni.</p>
+      <input
+        required
+        type="password"
+        placeholder="Admin key"
+        id="secret"
+        autocomplete="current-password"
+      /><button class="red">Sign in</button>
+    </form>
+    <section hidden id="panel">
+      <nav>
+        <button id="orders">Orders</button><button id="menu">Menu</button>
+      </nav>
+      <div class="row">
+        <h1 id="heading"></h1>
+        <button id="add" class="red">+ Add item</button>
+      </div>
+      <div id="stats"></div>
+      <div id="cards"></div>
+    </section>
+  </main>
+  <dialog>
+    <form id="edit">
+      <h2>Menu item</h2>
+      <label>Name<input name="title" required maxlength="40" /></label>
+      <label>Description<input name="description" maxlength="120" /></label>
+      <label
+        >Price (Rs.)<input
+          type="number"
+          name="price"
+          min="1"
+          max="100000"
+          required
+      /></label>
+      <label>Category<select name="category"></select></label>
+      <label>Photo<select name="image"></select></label>
+      <label
+        ><input type="checkbox" name="available" /> Available to order</label
+      >
+      <div class="row">
+        <button type="button" id="cancel">Cancel</button
+        ><button class="red">Save item</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/admin.js"></script>
+</html>
