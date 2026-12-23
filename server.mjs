@@ -13,13 +13,14 @@ if (!process.env.ADMIN_KEY && !existsSync(file))
 const key = (process.env.ADMIN_KEY || readFileSync(file, "utf8")).trim();
 if (key.length < 16) throw Error("Use a longer ADMIN_KEY");
 const db = await storage(dir);
-const shop = resolve(process.env.SHOP_DIR || "../dfc-mobile/mfc-mobile/dist");
+const shop = resolve(process.env.SHOP_DIR || "storefront");
 const mime = {
   ".html": "text/html",
   ".css": "text/css",
   ".js": "text/javascript",
   ".jpg": "image/jpeg",
   ".ttf": "font/ttf",
+  ".ico": "image/x-icon",
   ".png": "image/png",
 };
 const hits = new Map();
@@ -37,12 +38,8 @@ const server = createServer(async (req, res) => {
     send({ error: msg }, code);
   try {
     if (!path.startsWith("/api/")) {
-      if (path === "/" && !existsSync(shop + "/index.html")) {
-        res.writeHead(302, { Location: "/admin" });
-        return res.end();
-      }
       const f =
-        path === "/admin"
+        (path === "/admin" || path === "/admin/")
           ? "public/admin.html"
           : /^\/(admin\.(js|css)|[0-9]\.jpg)$/.test(path)
             ? "public" + path
