@@ -1,5 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import pg from "pg";
+import { X509Certificate } from "node:crypto";
+import { rootCertificates } from "node:tls";
 import { readFileSync } from "node:fs";
 
 export async function storage(dir) {
@@ -16,14 +18,28 @@ export async function storage(dir) {
     const local =
       ["127.0.0.1", "localhost"].includes(u.hostname) &&
       process.env.NODE_ENV === "test";
+    const customCA = process.env.DB_CA?.replaceAll("\\n", "\n").trim();
+    console.log("[DB TLS] host=" + u.hostname + " port=" + (u.port || "5432") + " DB_CA=" + (customCA ? "present" : "missing"));
+    if (customCA) {
+      const blocks = customCA.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g);
+      try {
+        if (!blocks?.length) throw Error();
+        for (const block of blocks) {
+          const cert = new X509Certificate(block);
+          console.log("[DB TLS] CA parsed; issuer=" + JSON.stringify(cert.issuer) + "; expires=" + cert.validTo);
+        }
+      } catch {
+        throw Error("[DB TLS] DB_CA is not a parseable PEM certificate. Paste the original Supabase CA file.");
+      }
+    }
     const pool = new pg.Pool({
       connectionString: url,
       ssl: local
         ? false
         : {
             rejectUnauthorized: true,
-            ...(process.env.DB_CA
-              ? { ca: process.env.DB_CA.replaceAll("\\n", "\n") }
+            ...(customCA
+              ? { ca: [...rootCertificates, customCA] }
               : {}),
           },
       max: 5,
